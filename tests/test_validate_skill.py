@@ -71,7 +71,7 @@ def test_validator_detects_missing_files_and_version_mismatch(tmp_path):
     mismatch = _copy_package(tmp_path / "mismatch")
     pyproject = mismatch / "pyproject.toml"
     pyproject.write_text(
-        pyproject.read_text(encoding="utf-8").replace('version = "0.3.0"', 'version = "9.9.9"'),
+        pyproject.read_text(encoding="utf-8").replace('version = "0.3.1"', 'version = "9.9.9"'),
         encoding="utf-8",
     )
     errors, _ = validate_package(mismatch)
@@ -107,10 +107,14 @@ def test_version_synchronization_in_real_repository():
     core = (ROOT / "scripts" / "forge_core.py").read_text(encoding="utf-8")
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert 'version = "0.3.0"' in pyproject
-    assert 'VERSION = "0.3.0"' in core
-    assert "## 0.3.0" in changelog
-    assert "0.3.0" in readme
+    skill = (ROOT / ".agents" / "skills" / "forge" / "SKILL.md").read_text(encoding="utf-8")
+    config = (ROOT / "config" / "forge.example.toml").read_text(encoding="utf-8")
+    assert 'version = "0.3.1"' in pyproject
+    assert 'VERSION = "0.3.1"' in core
+    assert "## 0.3.1" in changelog
+    assert "0.3.1" in readme
+    assert 'version: "0.3.1"' in skill
+    assert 'version = "0.3.1"' in config
     assert "MIT License" in (ROOT / "LICENSE").read_text(encoding="utf-8")
 
 

@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 
 # Directories that never contain first-party source worth analysing.
 SKIP_DIRS = frozenset(

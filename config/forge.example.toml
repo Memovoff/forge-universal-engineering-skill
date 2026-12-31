@@ -1,4 +1,4 @@
-# Advisory Forge configuration template (version 0.3.0).
+# Advisory Forge configuration template (version 0.3.1).
 # The current CLI scripts do not load this file automatically: pass the
 # documented flags (--profile, --no-network, --no-static, --timeout, --base).
 # Wrappers/agents may map these fields to CLI flags or policy documentation.
@@ -7,7 +7,7 @@
 # "on-change" for standard, "allowed" for full/critical (override with --no-network).
 
 [forge]
-version = "0.3.0"
+version = "0.3.1"
 profile = "auto"                      # auto | quick | standard | full | critical
 report_format = "markdown"
 never_install_dependencies = true

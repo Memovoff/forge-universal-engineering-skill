@@ -11,7 +11,7 @@ Forge chooses verification depth based on potential impact, exploitability, expo
 | **High** | auth, permissions, network-facing code, parsers, uploads, secrets, crypto, dependency changes, migrations, subprocesses, external integrations, large/polyglot codebases, deployment infra | Full |
 | **Critical** | production access, destructive data operations, payment/security controls, signing/release credentials, broad infrastructure/security changes, combined payment + auth signals | Critical |
 
-Profiles affect checks, analysis depth, thresholds, scanner coverage, dependency audit, and network use — see `references/adaptive-profiles.md` in the repository or the skill's audit tooling section. When uncertain, move one level higher. An explicit downgrade from the auto-recommended profile should be justified in the report.
+Profiles affect checks, analysis depth, thresholds, scanner coverage, dependency audit, and network use — see `references/adaptive-profiles.md` for the full policy matrix and auto-selection logic. When uncertain, move one level higher. An explicit downgrade from the auto-recommended profile should be justified in the report.
 
 ## What each level means
 

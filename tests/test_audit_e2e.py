@@ -100,7 +100,7 @@ def test_quick_profile_end_to_end_with_known_issues(tmp_path: Path):
     )
     assert result.returncode == 0, result.stdout + result.stderr
     report = json.loads(json_path.read_text(encoding="utf-8"))
-    assert report["version"] == "0.3.0"
+    assert report["version"] == "0.3.1"
     assert report["profile"] == "quick"
     assert report["profile_policy"]["analysis"]["quality"] == "off"
     assert report["outcome"]["status"] == "passed_with_gaps"

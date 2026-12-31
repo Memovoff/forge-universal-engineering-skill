@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.1 - Self-contained skill bundle and metadata fixes
+### Fixed
+- The installed skill folder is now self-contained: `scripts/`, `templates/`, `config/forge.example.toml`, `LICENSE`, and synced technical references (`adaptive-profiles.md`, `rules-engine.md`, `static-audit.md`) are bundled into `.agents/skills/forge/`, so documented commands work directly from an installation.
+- Fixed the broken skill reference to `references/adaptive-profiles.md` in `risk-model.md` (the file is now present in the installed skill).
+- Added explicit `metadata.version` to `SKILL.md` frontmatter and documented the installed-skill vs repository layout.
+- `validate_skill.py` now supports both repository and installed-skill modes and checks frontmatter metadata version, documented path references, config version consistency, and bundle synchronization.
+### Added
+- `scripts/sync_skill_bundle.py` with `--check` to keep the self-contained skill bundle synchronized with repository sources.
+- CI validates the repository package, bundle synchronization, and the bundled skill copy.
+- Tests for bundle synchronization, installed-skill validation, metadata version sync, and bundled toolkit execution.
+### Changed
+- README, CONTRIBUTING, AGENTS, `SKILL.md`, and CI document the self-contained install and bundle-sync workflow.
+
 ## 0.3.0 - Adaptive engineering system, evidence engine, and intelligence modules
 
 ### Added

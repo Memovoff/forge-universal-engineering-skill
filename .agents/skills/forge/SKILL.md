@@ -1,6 +1,8 @@
 ---
 name: forge
 description: Apply adaptive, evidence-based engineering standards to software work. Use when designing, implementing, refactoring, debugging, reviewing, testing, securing, auditing, or preparing releases of a software project. Adapts verification depth to risk, size, architecture, and change scope. Do not claim checks passed unless they were actually run.
+metadata:
+  version: "0.3.1"
 ---
 
 # Forge — AI Engineering Standard
@@ -106,8 +108,12 @@ Read the relevant language guide under `references/languages/` when stack-specif
 - `references/architecture-review.md` — using dependency graphs, cycles, hotspots, failure points, layering signals, and regression mapping; never claim full architectural understanding from directory structure or unresolved graphs.
 - `references/testing-and-quality.md` — interpreting test presence, weak/negative-path gaps, coverage artifacts, complexity, duplication, and exception-handling indicators without demanding enterprise test pyramids for small projects.
 - `references/evidence-and-reporting.md` — evidence model, profile differences, exit codes, report sections, and honest limitation reporting.
+- `references/adaptive-profiles.md` — full policy matrix, quality thresholds, network rules, and auto-selection logic for Quick/Standard/Full/Critical profiles.
+- `references/rules-engine.md` and `references/static-audit.md` — technical details of context detection, rules, and static indicators when deeper interpretation is needed.
 
 ## Audit toolkit
+
+This skill folder is self-contained: `scripts/`, `templates/`, `config/forge.example.toml`, and the references listed above are bundled next to `SKILL.md`. Source-of-truth copies live in the Forge repository root (`scripts/`, `templates/`, `config/`, `references/`) and are synchronized into the skill folder; run `python scripts/sync_skill_bundle.py` from the repository root after editing them. If you invoke commands from the installed skill directory (or use a path to that directory), pass the target project with `--root <project>`.
 
 The bundled tools are optional local helpers. Inspect their help and selected commands before use.
 
@@ -121,16 +127,19 @@ The bundled tools are optional local helpers. Inspect their help and selected co
 - `scripts/forge_security_intel.py` — trust-boundary map and security review coverage status.
 - `scripts/forge_evidence.py` — structured evidence with tool versions, redaction, unavailable/skipped states.
 - `scripts/forge_audit.py` — orchestrator producing console output, JSON evidence, and optional Markdown audit report.
-- `scripts/validate_skill.py` — validates this package's structure, version sync, and metadata.
+- `scripts/validate_skill.py` — validates the repository package or a self-contained installed skill bundle (structure, references, version sync, metadata, and script syntax).
+- `scripts/sync_skill_bundle.py` — synchronizes repository sources into the self-contained skill bundle (repository mode only).
+- `templates/audit-report.md`, `templates/engineering-report.md` — report templates.
+- `config/forge.example.toml` — advisory configuration template (CLI flags are authoritative).
 
 Typical use:
 - `python scripts/forge_rules.py --root .`
-- `python scripts/forge_audit.py --profile auto --list` — preview only
-- `python scripts/forge_audit.py --profile auto --json forge-audit.json --report forge-audit.md`
-- `python scripts/forge_audit.py --profile full --no-network` — skip network-backed checks explicitly
+- `python scripts/forge_audit.py --root . --profile auto --list` — preview only
+- `python scripts/forge_audit.py --root . --profile auto --json forge-audit.json --report forge-audit.md`
+- `python scripts/forge_audit.py --root . --profile full --no-network` — skip network-backed checks explicitly
 - `python scripts/forge_architecture.py --root . --depth full --mermaid`
 
-Safety: `full`/`critical` may run repository-defined scripts and network-backed dependency/security checks. Use `--list`, `--no-network`, and isolated environments for untrusted code. No helper installs dependencies, deploys, or edits source. Static findings are indicators, not confirmed vulnerabilities or a substitute for manual review. Run `python scripts/validate_skill.py` to validate the package.
+Safety: `full`/`critical` may run repository-defined scripts and network-backed dependency/security checks. Use `--list`, `--no-network`, and isolated environments for untrusted code. No helper installs dependencies, deploys, or edits source. Static findings are indicators, not confirmed vulnerabilities or a substitute for manual review. Run `python scripts/validate_skill.py` from the repository root, or from the installed skill folder, to validate the package.
 
 ## Definition of done
 

@@ -142,7 +142,7 @@ def test_security_review_handles_unavailable_missing_and_failed_dependency_check
 
 def _sample_report() -> dict:
     return {
-        "version": "0.3.0",
+        "version": "0.3.1",
         "generated_at": "2026-01-01T00:00:00+00:00",
         "root": "/tmp/project|x",
         "profile": "full",
@@ -327,7 +327,7 @@ def test_markdown_report_sanitizes_and_escapes_dynamic_content():
 
 
 def test_markdown_report_handles_minimal_report():
-    markdown = build_audit_markdown({"version": "0.3.0", "profile": "quick", "root": "."})
+    markdown = build_audit_markdown({"version": "0.3.1", "profile": "quick", "root": "."})
     assert "## 11. Limitations and disclaimer" in markdown
     assert "Architecture analysis was not run" in markdown
 

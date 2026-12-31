@@ -18,8 +18,8 @@ from scripts.forge_core import (
 )
 
 
-def test_version_is_0_3_0():
-    assert VERSION == "0.3.0"
+def test_version_is_0_3_1():
+    assert VERSION == "0.3.1"
 
 
 def test_walk_files_skips_disabled_dirs_and_bounds(tmp_path: Path):

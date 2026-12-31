@@ -7,9 +7,12 @@ This repository defines the Forge engineering standard and its local audit toolk
 - Scripts must be non-destructive by default, must not install dependencies, and must not use shell execution (`shell=False`, argument arrays).
 - Report only what evidence supports: static findings are review indicators, never confirmed vulnerabilities; missing tools are recorded as unavailable, not silently skipped.
 - Never describe the audit helper as a complete security scanner.
-- Keep version synchronized in `pyproject.toml`, `scripts/forge_core.py`, `CHANGELOG.md`, and `README.md`.
+- Keep version synchronized in `pyproject.toml`, `scripts/forge_core.py`, `CHANGELOG.md`, `README.md`, `config/forge.example.toml`, and `SKILL.md` (`metadata.version`).
+- `.agents/skills/forge/` is a self-contained skill bundle. Repository `scripts/`, `templates/`, `config/forge.example.toml`, `LICENSE`, and the synced references (`adaptive-profiles.md`, `rules-engine.md`, `static-audit.md`) are the source of truth; after editing them run `python scripts/sync_skill_bundle.py`. Never edit bundled copies directly.
 - Run before submitting changes:
+  - `python scripts/sync_skill_bundle.py --check`
   - `python scripts/validate_skill.py`
+  - `python .agents/skills/forge/scripts/validate_skill.py`
   - `python -m compileall -q scripts tests`
   - `python -m pytest`
 - Update `CHANGELOG.md`, tests, and relevant references for user-visible changes.

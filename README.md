@@ -2,7 +2,7 @@
 
 **Adaptive, evidence-based engineering standard and audit toolkit for AI coding agents.**
 
-Current version: **0.3.0**
+Current version: **0.3.1**
 
 Forge helps AI coding agents work with discipline: inspect before changing, scale verification depth to risk, analyse architecture and testing gaps, keep security review honest, record verifiable evidence, and report only what the evidence supports.
 
@@ -10,10 +10,10 @@ Forge helps AI coding agents work with discipline: inspect before changing, scal
 
 ## What is included
 
-- Canonical portable Agent Skill: `.agents/skills/forge/SKILL.md`
-- Adapter guidance for Codex/Agent Skills, Claude Code, Cursor, GitHub Copilot, and Gemini
-- Adaptive risk and engineering references under `.agents/skills/forge/references/` and `references/`
-- Dependency-free Python toolkit (`scripts/`, Python 3.10+, standard library only):
+- **Self-contained Agent Skill package** at `.agents/skills/forge/`: `SKILL.md`, 18 references (topical guides + 7 language guides), bundled `scripts/`, `templates/`, `config/forge.example.toml`, and `LICENSE`. Copying that folder installs both the instructions and the optional audit toolkit.
+- Adapter guidance for Codex/Agent Skills, Claude Code, Cursor, GitHub Copilot, and Gemini (repository-level `adapters/` and `.github/`)
+- Adaptive risk and engineering references under `.agents/skills/forge/references/` and repository technical references under `references/`
+- Dependency-free Python toolkit (source of truth in repository `scripts/`, synchronized into the skill bundle; Python 3.10+, standard library only):
   - `forge_rules.py` — project context detection, risk signals, structured adaptive rule selection
   - `forge_profiles.py` — `quick`, `standard`, `full`, `critical` profiles and `auto` recommendation
   - `forge_static.py` — heuristic security indicator scan with secret-value suppression
@@ -25,19 +25,24 @@ Forge helps AI coding agents work with discipline: inspect before changing, scal
   - `forge_evidence.py` — structured evidence records for commands, tool versions, redacted output, unavailable/skipped checks
   - `forge_report.py` — sanitized Markdown audit report
   - `forge_audit.py` — adaptive orchestrator tying the engines together
-  - `validate_skill.py` — package structure, version sync, adapter parity, and syntax validation
-- Report templates: `templates/audit-report.md`, `templates/engineering-report.md`
-- Advisory configuration template: `config/forge.example.toml`
+  - `validate_skill.py` — validates the repository package or a self-contained installed skill bundle (structure, references, version sync, metadata, syntax)
+  - `sync_skill_bundle.py` — synchronizes repository sources into `.agents/skills/forge/` (docs, scripts, templates, config, license)
+- Report templates: `templates/audit-report.md`, `templates/engineering-report.md` (also bundled inside the skill folder)
+- Advisory configuration template: `config/forge.example.toml` (also bundled inside the skill folder)
+
+The repository is the source of truth. After editing scripts, templates, config, or synced technical references, run `python scripts/sync_skill_bundle.py`; `validate_skill.py` fails if the bundled skill copy is out of sync.
 
 ## Install / use as an agent skill
 
 ### Codex / Agent Skills-compatible clients
 
-Copy `.agents/skills/forge/` into a supported skills directory. For a repository-local skill keep it at:
+Copy the whole self-contained `.agents/skills/forge/` folder into a supported skills directory. For a repository-local skill keep it at:
 
 ```text
 .agents/skills/forge/SKILL.md
 ```
+
+The folder includes `scripts/`, `templates/`, `config/forge.example.toml`, `references/`, and `LICENSE`, so the audit toolkit works from the installed skill without a separate repository checkout. The skill's `SKILL.md` frontmatter records `metadata.version`.
 
 ### Claude Code
 
@@ -74,6 +79,15 @@ python scripts/forge_audit.py --root . --profile auto \
   --json forge-audit.json --report forge-audit.md
 ```
 
+The commands above assume the repository root as the current directory. When using an installed skill copy elsewhere, run its bundled script and pass the target project explicitly, for example:
+
+```bash
+python <skills-dir>/forge/scripts/forge_audit.py --root <project> --profile auto --list
+python <skills-dir>/forge/scripts/forge_audit.py --root <project> --profile auto \
+  --json forge-audit.json --report forge-audit.md
+python <skills-dir>/forge/scripts/validate_skill.py   # validates the installed skill bundle
+```
+
 Useful flags:
 
 | Flag | Effect |
@@ -89,7 +103,7 @@ Useful flags:
 
 Standalone helpers are also runnable: `forge_rules.py`, `forge_static.py`, `forge_architecture.py` (with `--mermaid`), `forge_testing.py`, `forge_quality.py`, `forge_regression.py`, `forge_security_intel.py`.
 
-## Adaptive profiles (0.3.0)
+## Adaptive profiles (0.3.x)
 
 Profiles differ in check selection, analysis depth, thresholds, and network use — not just in name.
 
@@ -177,11 +191,13 @@ Forge is designed to be non-destructive by default:
 
 ```bash
 python scripts/validate_skill.py
+python scripts/sync_skill_bundle.py --check
+python .agents/skills/forge/scripts/validate_skill.py
 python -m compileall -q scripts tests
 python -m pytest
 ```
 
-The test suite covers core safety utilities, redaction, rules/profiles, static rules, architecture parsing across Python/JS/TS/Go/Rust/Java/C#/C++, testing/quality heuristics, regression analysis in temporary Git repositories, security review mapping, report sanitization, validator failure modes, and end-to-end audits of fixtures with known issues (including unavailable tools and secret redaction).
+The test suite covers core safety utilities, redaction, rules/profiles, static rules, architecture parsing across Python/JS/TS/Go/Rust/Java/C#/C++, testing/quality heuristics, regression analysis in temporary Git repositories, security review mapping, report sanitization, validator failure modes, skill-bundle synchronization and installed-skill validation, and end-to-end audits of fixtures with known issues (including unavailable tools and secret redaction).
 
 ## Known limitations
 
@@ -197,14 +213,17 @@ The test suite covers core safety utilities, redaction, rules/profiles, static r
 ## Repository layout
 
 ```text
-.agents/skills/forge/       Canonical skill and agent references
+.agents/skills/forge/       Self-contained skill bundle: SKILL.md, references,
+                            bundled scripts/, templates/, config/, LICENSE
 adapters/                   Tool-specific instruction adapters
-config/                     Advisory configuration example
+config/                     Advisory configuration example (source of truth)
 references/                 Technical documentation for the toolkit
-scripts/                    Executable, dependency-free Python helpers
-templates/                  Audit and engineering report templates
+scripts/                    Executable, dependency-free Python helpers (source of truth)
+templates/                  Audit and engineering report templates (source of truth)
 tests/                      pytest suite
 ```
+
+Edits to `scripts/`, `templates/`, `config/forge.example.toml`, `LICENSE`, or the synced technical references (`adaptive-profiles.md`, `rules-engine.md`, `static-audit.md`) must be followed by `python scripts/sync_skill_bundle.py`; the validator checks for drift.
 
 ## Contributing and changelog
 

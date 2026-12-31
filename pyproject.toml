@@ -1,6 +1,6 @@
 [project]
 name = "forge-engineering-standard"
-version = "0.3.0"
+version = "0.3.1"
 description = "Adaptive, evidence-based engineering standard and audit toolkit for AI coding agents"
 requires-python = ">=3.10"
 license = {text = "MIT"}
