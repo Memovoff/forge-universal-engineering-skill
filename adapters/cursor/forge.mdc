@@ -1,0 +1,19 @@
+---
+description: Forge engineering workflow for implementation, debugging, refactoring, code review, testing, security, and release tasks.
+globs:
+alwaysApply: false
+---
+
+# Forge
+
+For software engineering tasks, follow the canonical Forge workflow in `.agents/skills/forge/SKILL.md` if present. If not present, use the principles below:
+
+- Inspect repository instructions, manifests, current diff, and relevant tests before editing.
+- Preserve user scope and existing architecture unless a change is justified.
+- Adapt review depth to risk; authentication, authorization, untrusted input, network exposure, secrets, cryptography, persistence, dependencies, subprocesses, and deployment require deeper review.
+- Prefer clear, maintainable code over unnecessary abstractions, duplicated logic, dead code, or comment noise.
+- Add meaningful tests for changed behavior and failure paths.
+- Run relevant existing checks; do not install dependencies or perform destructive/external actions without authorization.
+- Review the final diff for security, regressions, accidental secrets, and unrelated changes.
+- Report only checks actually executed. State unavailable checks and unresolved risks.
+- Never claim software is completely secure or bug-free.

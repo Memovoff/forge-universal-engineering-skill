@@ -1,0 +1,23 @@
+# Forge advisory configuration. The agent must inspect the real project.
+[forge]
+mode = "adaptive"             # adaptive | quick | thorough
+strictness = "adaptive"       # adaptive | balanced | strict
+report_format = "markdown"
+never_install_dependencies = true
+never_deploy_without_approval = true
+never_run_destructive_commands_without_approval = true
+
+[ risk ]
+default_level = "medium"
+escalate_on_auth = true
+escalate_on_network_exposure = true
+escalate_on_secrets = true
+escalate_on_crypto = true
+escalate_on_data_migrations = true
+escalate_on_subprocess = true
+
+[audit]
+timeout_seconds = 300
+include_dependency_audit_when_available = true
+include_static_analysis_when_available = true
+include_tests = true
