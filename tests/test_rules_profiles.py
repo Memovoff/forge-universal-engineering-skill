@@ -99,7 +99,7 @@ def test_unsupported_stack_is_reported_not_silently_ignored(tmp_path: Path):
     assert context.languages == []
     assert any("Unsupported ecosystems" in item for item in context.scan_limitations)
     report = build_rules_report(tmp_path)
-    assert report["version"] == "0.3.0"
+    assert report["version"] == "0.3.1"
     assert report["selected_rule_details"]
     assert report["rule_catalog_size"] >= 20
 

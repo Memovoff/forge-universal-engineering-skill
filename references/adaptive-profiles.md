@@ -1,6 +1,6 @@
 # Adaptive Engineering Profiles
 
-Forge 0.3.0 defines four profiles whose check selection, analysis depth, thresholds, and network use genuinely differ. Profiles never report skipped work as passed.
+Forge 0.3.x defines four profiles whose check selection, analysis depth, thresholds, and network use genuinely differ. Profiles never report skipped work as passed.
 
 ## Policy matrix
 

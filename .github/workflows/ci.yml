@@ -19,8 +19,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Check skill bundle synchronization
+        run: python scripts/sync_skill_bundle.py --check
       - name: Validate skill package
         run: python scripts/validate_skill.py
+      - name: Validate bundled skill copy
+        run: python .agents/skills/forge/scripts/validate_skill.py
       - name: Compile Python helpers
         run: python -m compileall -q scripts tests
       - name: Install test runner

@@ -16,17 +16,22 @@ Thanks for helping improve Forge.
 Requirements: Python 3.10+ and `pytest` (test-only). Runtime helpers must use only the Python standard library.
 
 ```bash
+python scripts/sync_skill_bundle.py --check
 python scripts/validate_skill.py
+python .agents/skills/forge/scripts/validate_skill.py
 python -m compileall -q scripts tests
 python -m pytest
 ```
+
+The installed skill folder `.agents/skills/forge/` is a self-contained bundle. Edit the source files in repository `scripts/`, `templates/`, `config/forge.example.toml`, `LICENSE`, or synced references (`adaptive-profiles.md`, `rules-engine.md`, `static-audit.md`), then run `python scripts/sync_skill_bundle.py`. Do not edit bundled copies directly; validation fails when they drift from their sources.
 
 ## Change checklist
 
 - Add or update tests when changing scripts or heuristics.
 - Keep docs/references accurate: do not document planned features as if implemented.
 - Update `CHANGELOG.md` for user-visible changes.
-- Synchronize version strings in `pyproject.toml`, `scripts/forge_core.py`, `CHANGELOG.md`, and `README.md`.
+- Synchronize version strings in `pyproject.toml`, `scripts/forge_core.py`, `CHANGELOG.md`, `README.md`, `config/forge.example.toml`, and `SKILL.md` `metadata.version`.
+- Keep the bundled skill copy synchronized with `python scripts/sync_skill_bundle.py`.
 - Keep `adapters/copilot/copilot-instructions.md` identical to `.github/copilot-instructions.md`.
 - Preserve Python 3.10 compatibility and cross-platform behavior where practical.
 - Preserve safety properties: bounded reads, no symlink following, `shell=False`, no installs, secret redaction, sanitized reports.
