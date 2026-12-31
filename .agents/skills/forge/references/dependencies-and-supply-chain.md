@@ -12,3 +12,13 @@ Before adding or updating a dependency:
 9. Record why the dependency exists.
 
 Never claim a package is safe solely because it has no reported advisory. Verify package identity and source when supply-chain risk is material.
+
+## How Forge handles dependency checks
+
+- `standard` runs a dependency audit only when dependency manifest/lockfile changes are detected (network needed; disabled by `--no-network`).
+- `full` and `critical` always select the ecosystem dependency audit when the stack is supported (network permitted unless `--no-network`).
+- Commands are never installs/restores/updates: Python `pip-audit`, npm/pnpm/yarn/bun audit, `dotnet list package --vulnerable --include-transitive --no-restore`, `govulncheck`, `cargo audit`.
+- Missing tools are recorded as `UNAVAILABLE` (or notes in earlier profiles); network-disabled audits are `SKIPPED`. Neither is a pass.
+- Python projects without a lockfile produce a note that results depend on the manifest/environment and should be compared with the deployed lockfile/runtime image.
+- A passing audit covers only the advisory database and resolution environment the tool could access; it is not an SBOM or complete supply-chain review.
+- Review install scripts/lifecycle hooks and lockfile diffs manually for high-risk dependency changes.

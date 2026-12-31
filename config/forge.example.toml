@@ -1,23 +1,40 @@
-# Forge advisory configuration. The agent must inspect the real project.
+# Advisory Forge configuration template (version 0.3.0).
+# The current CLI scripts do not load this file automatically: pass the
+# documented flags (--profile, --no-network, --no-static, --timeout, --base).
+# Wrappers/agents may map these fields to CLI flags or policy documentation.
+# The agent must still inspect the real project and user instructions.
+# CLI defaults are authoritative: network policy is "never" for quick,
+# "on-change" for standard, "allowed" for full/critical (override with --no-network).
+
 [forge]
-mode = "adaptive"             # adaptive | quick | thorough
-strictness = "adaptive"       # adaptive | balanced | strict
+version = "0.3.0"
+profile = "auto"                      # auto | quick | standard | full | critical
 report_format = "markdown"
 never_install_dependencies = true
 never_deploy_without_approval = true
 never_run_destructive_commands_without_approval = true
+never_modify_source_without_scope = true
 
-[ risk ]
-default_level = "medium"
+[risk]
+default_level = "medium"              # low | medium | high | critical
 escalate_on_auth = true
 escalate_on_network_exposure = true
 escalate_on_secrets = true
 escalate_on_crypto = true
 escalate_on_data_migrations = true
 escalate_on_subprocess = true
+escalate_on_external_integrations = true
+escalate_on_payment_or_billing = true
+
+[profiles]
+allow_auto_escalation = true
+require_explicit_reason_for_downgrade = true
+quick_requires_small_size_and_non_critical_risk = true
 
 [audit]
 timeout_seconds = 300
-include_dependency_audit_when_available = true
+allow_network_by_default = false
+run_dependency_audit_only_on_dependency_change_in_standard = true
 include_static_analysis_when_available = true
 include_tests = true
+run_project_defined_scripts = true     # only in repositories the operator trusts
