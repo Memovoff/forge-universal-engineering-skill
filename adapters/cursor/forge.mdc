@@ -1,19 +1,20 @@
 ---
-description: Forge engineering workflow for implementation, debugging, refactoring, code review, testing, security, and release tasks.
+description: Forge adaptive engineering workflow for implementation, debugging, refactoring, code review, testing, security, auditing, and release tasks.
 globs:
 alwaysApply: false
 ---
 
 # Forge
 
-For software engineering tasks, follow the canonical Forge workflow in `.agents/skills/forge/SKILL.md` if present. If not present, use the principles below:
+For software engineering tasks, follow the canonical Forge workflow in `.agents/skills/forge/SKILL.md` if present. If not present, apply these principles:
 
-- Inspect repository instructions, manifests, current diff, and relevant tests before editing.
+- Inspect repository instructions, manifests, current diff, architecture, and relevant tests before editing.
 - Preserve user scope and existing architecture unless a change is justified.
-- Adapt review depth to risk; authentication, authorization, untrusted input, network exposure, secrets, cryptography, persistence, dependencies, subprocesses, and deployment require deeper review.
+- Adapt verification depth to risk, project size, architecture, and change scope (quick / standard / full / critical profiles). Escalate for authentication, authorization, untrusted input, network exposure, secrets, cryptography, persistence, dependencies, subprocesses, deployment, or broad changes.
 - Prefer clear, maintainable code over unnecessary abstractions, duplicated logic, dead code, or comment noise.
-- Add meaningful tests for changed behavior and failure paths.
-- Run relevant existing checks; do not install dependencies or perform destructive/external actions without authorization.
-- Review the final diff for security, regressions, accidental secrets, and unrelated changes.
-- Report only checks actually executed. State unavailable checks and unresolved risks.
-- Never claim software is completely secure or bug-free.
+- Add meaningful tests for changed behavior, failure paths, and boundary conditions.
+- Use the bundled Forge audit helpers only after previewing selected commands (`python scripts/forge_audit.py --profile auto --list`). Do not install dependencies or perform destructive/external actions without authorization.
+- Treat static findings as review indicators, not confirmed vulnerabilities; record missing tools and skipped checks as unverified.
+- Review the final diff for security, regressions, affected dependents/tests, accidental secrets, and unrelated changes.
+- Report only checks actually executed, with exact commands and outcomes. State unavailable checks, unverified areas, and unresolved risks.
+- Never claim software is completely secure or bug-free; no invented scores or percentages.
